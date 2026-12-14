@@ -152,16 +152,21 @@ export default function Edit(props) {
         });
 
         // Starting photo for a new block only, so a photo the user deleted stays deleted.
-        if (!initialBlockId.current && imageUrl === undefined) {
+        if (!initialBlockId.current && imageUrl === undefined && DEFAULT_IMAGE_URL) {
             setAttributes({ imageUrl: DEFAULT_IMAGE_URL });
         }
 
-        //
-        if (/essential\-blocks.assets\/images\/user\.jpg/gi.test(imageUrl || " ")
+        // Point the starting photo at this plugin's copy when it is Essential Blocks'
+        // copy (a block made with EB) or the `undefinedassets/images/user.jpg` an
+        // earlier build saved after reading another plugin's localize object.
+        // A photo the user chose matches neither and is left alone.
+        if (
+            DEFAULT_IMAGE_URL &&
+            imageUrl !== DEFAULT_IMAGE_URL &&
+            (/essential-blocks.assets\/images\/user\.jpg/i.test(imageUrl || "") ||
+                /^undefinedassets\/images\/user\.jpg$/.test(imageUrl || ""))
         ) {
-            setAttributes({
-                imageUrl: `${EssentialBlocksLocalize.eb_plugins_url}assets/images/user.jpg`,
-            });
+            setAttributes({ imageUrl: DEFAULT_IMAGE_URL });
         }
     }, []);
 
