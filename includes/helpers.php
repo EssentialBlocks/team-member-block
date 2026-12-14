@@ -128,7 +128,9 @@ class Team_Member_Helper {
             wp_enqueue_style(
                 'team-member-block-controls-css',
                 TEAM_MEMBER_BLOCK_ADMIN_URL . 'dist/modules.css',
-                ['essential-blocks-iconpicker-css'],
+                // Font Awesome for the icon picker, which renders in the admin
+                // document rather than the canvas iframe.
+                ['essential-blocks-iconpicker-css', TEAM_MEMBER_BLOCK_FONTAWESOME_HANDLE],
                 $controls_dependencies['version'],
                 'all'
             );
