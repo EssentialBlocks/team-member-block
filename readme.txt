@@ -1,5 +1,5 @@
 === Team Member Block ===
-Contributors: wpdevteam, re_enter_rupok, Asif2BD, rahat89
+Contributors: wpdevteam, re_enter_rupok, Asif2BD, rahat89, RahatSheikhLeon
 Tags: gutenberg, block, blocks, editor, team, member, team member, profile, gutenberg blocks
 Requires at least: 6.0
 Tested up to: 7.2
