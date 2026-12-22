@@ -63,13 +63,14 @@ export default function Edit(props) {
 
     //
     useEffect(() => {
-        const newProfiles = socialDetails.map((profile) => ({
-            ...profile,
-            isExpanded: false,
-        }));
+        // Only write when a profile is actually expanded: setting an equal copy on every
+        // load marked the post as edited, so opening the editor alone asked to save.
+        if (socialDetails.some((profile) => profile.isExpanded)) {
+            const newProfiles = socialDetails.map((profile) => ({
+                ...profile,
+                isExpanded: false,
+            }));
 
-        // Only write on a real change: an equal but new array still marks the post dirty.
-        if (!isSameData(newProfiles, socialDetails)) {
             setAttributes({ socialDetails: newProfiles });
         }
 
@@ -119,7 +120,7 @@ export default function Edit(props) {
 
     //
     useEffect(() => {
-        const profilesOnly = socialDetails.map(
+        const newProfilesOnly = socialDetails.map(
             ({ title, icon, link, linkOpenNewTab }) => ({
                 title,
                 icon,
@@ -128,8 +129,9 @@ export default function Edit(props) {
             })
         );
 
-        if (!isSameData(profilesOnly, attributes.profilesOnly)) {
-            setAttributes({ profilesOnly });
+        // Skip an unchanged copy, which would mark the post as edited on load.
+        if (!isSameData(newProfilesOnly, profilesOnly)) {
+            setAttributes({ profilesOnly: newProfilesOnly });
         }
     }, [socialDetails]);
 
@@ -150,16 +152,21 @@ export default function Edit(props) {
         });
 
         // Starting photo for a new block only, so a photo the user deleted stays deleted.
-        if (!initialBlockId.current && imageUrl === undefined) {
+        if (!initialBlockId.current && imageUrl === undefined && DEFAULT_IMAGE_URL) {
             setAttributes({ imageUrl: DEFAULT_IMAGE_URL });
         }
 
-        //
-        if (/essential\-blocks.assets\/images\/user\.jpg/gi.test(imageUrl || " ")
+        // Point the starting photo at this plugin's copy when it is Essential Blocks'
+        // copy (a block made with EB) or the `undefinedassets/images/user.jpg` an
+        // earlier build saved after reading another plugin's localize object.
+        // A photo the user chose matches neither and is left alone.
+        if (
+            DEFAULT_IMAGE_URL &&
+            imageUrl !== DEFAULT_IMAGE_URL &&
+            (/essential-blocks.assets\/images\/user\.jpg/i.test(imageUrl || "") ||
+                /^undefinedassets\/images\/user\.jpg$/.test(imageUrl || ""))
         ) {
-            setAttributes({
-                imageUrl: `${EssentialBlocksLocalize.eb_plugins_url}assets/images/user.jpg`,
-            });
+            setAttributes({ imageUrl: DEFAULT_IMAGE_URL });
         }
     }, []);
 
@@ -199,7 +206,7 @@ export default function Edit(props) {
                                                     className="eb-infobox-img-btn components-button"
                                                     label={__(
                                                         "Upload Image",
-                                                        "essential-blocks"
+                                                        "team-member-block"
                                                     )}
                                                     icon="format-image"
                                                     onClick={open}

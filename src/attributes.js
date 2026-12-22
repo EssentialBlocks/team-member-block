@@ -53,7 +53,10 @@ const {
 } = window.EBTeamMemberControls;
 
 // The bundled starting photo for new blocks. It used to be imageUrl's default.
-export const DEFAULT_IMAGE_URL = EssentialBlocksLocalize?.eb_plugins_url + "assets/images/user.jpg";
+// `EssentialBlocksLocalize` is this plugin's own TeamMemberBlockLocalize (see
+// config/localize.js). Empty, never "undefinedassets/...", if it is missing.
+const PLUGIN_URL = EssentialBlocksLocalize?.eb_plugins_url;
+export const DEFAULT_IMAGE_URL = PLUGIN_URL ? `${PLUGIN_URL}assets/images/user.jpg` : "";
 
 const attributes = {
 	// the following 4 attributes is must required for responsive options and asset generation for frontend
