@@ -98,7 +98,7 @@ Yes, it will work with any standard WordPress theme.
 
 == Changelog ==
 
-= 1.4.4 - 17/12/2026 =
+= 1.4.4 - 22/12/2026 =
 * Fixed: Default photo not loading
 * Fixed: Icon conflict with other plugins using Font Awesome
 * Fixed: Editor settings conflict with other Essential Blocks plugins
