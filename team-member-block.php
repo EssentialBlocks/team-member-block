@@ -2,11 +2,11 @@
 
 /**
  * Plugin Name:     Team Member Block
- * Plugin URI:         https://essential-blocks.com
+ * Plugin URI:         https://essential-blocks.com/
  * Description:     Present your team members beautifully & gain instant credibility
  * Version:         1.4.4
  * Author:          WPDeveloper
- * Author URI:         https://wpdeveloper.net
+ * Author URI:         https://wpdeveloper.com/
  * License:         GPL-3.0-or-later
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:     team-member-block
